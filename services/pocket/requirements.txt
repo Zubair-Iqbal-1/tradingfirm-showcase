@@ -1,0 +1,16 @@
+# PocketTrading's runtime dependencies (spec docs/specs/pocket-trading.md §2). The image installs requirements.lock,
+# made from this file with every hash (`pip-compile --generate-hashes`, the C2 probe), never this file directly.
+# The web stack pins are market-regime's; exchange_calendars is the regime's own pin (the calendar the services use), with
+# the pandas and numpy every service runs it on (fix-list P13).
+fastapi==0.115.12
+uvicorn==0.34.3
+httpx==0.28.1
+asyncpg==0.30.0
+pydantic==2.11.4
+pydantic-settings==2.9.1
+exchange_calendars==4.13.2
+numpy==2.3.0
+pandas==2.3.0
+# Web push: aes128gcm encryption and the POST (spec §14: 2.5.0, released 29.08.2026). VAPID is signed in push.py with
+# `cryptography` (a pywebpush dependency), once an hour per push service.
+pywebpush==2.5.0

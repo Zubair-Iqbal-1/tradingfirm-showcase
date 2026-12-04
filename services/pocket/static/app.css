@@ -1,0 +1,134 @@
+/* PocketTrading — the board's values (docs/parts/pocket-trading/mockups/2026-11-27/Main.dc.html), as classes: the CSP
+   allows no inline style. Colours: ground #0F1216, card #181C22, line #2A303A, text #F1F3F6, quiet #A3ACB9,
+   blue #7FB0FF on #1B2A44, orange #FFAB70 on #3A2616. The system font replaces the board's Inter (no third-party
+   request, R5; a named W4 difference). */
+
+html, body { margin: 0; background: #0F1216; }
+body {
+  color: #F1F3F6;
+  font-family: -apple-system, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.page {
+  max-width: 390px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head-text { display: flex; flex-direction: column; gap: 2px; }
+.brand { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.quiet { color: #A3ACB9; }
+.small { font-size: 12px; }
+
+.bell {
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid #2A303A; background: #181C22; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bell[aria-pressed="true"] { border-color: #7FB0FF; background: #1B2A44; }
+.bell:disabled { opacity: 0.45; cursor: default; }
+.bell-words { margin: -8px 2px 0; text-align: right; min-height: 0; }
+.bell-words:empty { display: none; }
+
+.notice { margin: 0; font-size: 12px; line-height: 1.5; color: #A3ACB9; text-align: center; }
+
+/* 2-lite (mail 021): the day page — the board's sections in its order and values. */
+.amber { color: #FFAB70; }
+.blue { color: #7FB0FF; }
+.grey { color: #A3ACB9; }
+.banner {
+  margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  color: #FFAB70; background: #3A2616;
+}
+.banner[hidden] { display: none; }
+.updated-late { color: #FFAB70; }
+
+.daybar {
+  display: flex; align-items: center; gap: 8px; padding: 4px;
+  background: #181C22; border: 1px solid #2A303A; border-radius: 14px;
+}
+.arrow {
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; color: #F1F3F6;
+}
+.arrow:disabled { color: #5A6472; cursor: default; }
+.daybar-mid { flex-grow: 1; text-align: center; display: flex; flex-direction: column; gap: 1px; }
+.day-date { font-size: 15px; font-weight: 600; min-height: 18px; }
+
+.sections { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: #181C22; border: 1px solid #2A303A; border-radius: 14px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card-roomy { padding: 14px; gap: 12px; }
+.kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #A3ACB9; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row-base { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.row-base > :last-child { flex-shrink: 0; white-space: nowrap; }      /* "Hold up to 9 days" on one line */
+.words { font-size: 13px; line-height: 1.4; color: #A3ACB9; }
+.words.amber { color: #FFAB70; }
+.foot { font-size: 12px; color: #A3ACB9; border-top: 1px solid #2A303A; padding-top: 8px; }
+
+.brief { text-align: left; width: 100%; display: flex; align-items: center; gap: 10px; }
+.brief:disabled { cursor: default; }
+.brief-main { flex-grow: 1; display: flex; flex-direction: column; gap: 3px; }
+.brief-line { font-size: 14px; line-height: 1.35; font-weight: 500; }
+.brief-more { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: #F1F3F6; }
+.brief-more[hidden] { display: none; }
+.brief-more > div { white-space: pre-line; }
+.chevron { flex-shrink: 0; transition: transform 0.15s; }
+.brief[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+
+.state-now { display: flex; align-items: center; gap: 10px; }
+.state-icon {
+  width: 36px; height: 36px; border-radius: 10px; background: #232832;
+  display: flex; align-items: center; justify-content: center; color: #A3ACB9; flex-shrink: 0;
+}
+.state-icon.blue { background: #1B2A44; color: #7FB0FF; }
+.state-icon.amber { background: #3A2616; color: #FFAB70; }
+.state-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.state-since { font-size: 13px; color: #A3ACB9; }
+.changes { border-top: 1px solid #2A303A; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.change { display: flex; align-items: baseline; gap: 10px; font-size: 13px; }
+.change-time { min-width: 42px; font-weight: 600; }
+.change-state { flex-grow: 1; font-weight: 600; }
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 2px 0; gap: 8px; }
+.section-title { font-size: 17px; font-weight: 700; }
+.count { color: #A3ACB9; font-weight: 500; }
+
+.pill { align-self: flex-start; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 4px 8px; }
+.pill.blue { background: #1B2A44; }
+.pill.amber { background: #3A2616; }
+.pill.grey { background: #232832; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.install { gap: 6px; font-size: 13px; line-height: 1.45; }             /* a browser tab only (mail 038) */
+.install-title { font-size: 15px; font-weight: 600; }
+.card[hidden] { display: none; }                                      /* a card under another winners tab (mail 029) */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  min-height: 36px; padding: 0 12px; border: 1px solid #2A303A; border-radius: 10px; background: #181C22;
+  font-size: 13px; font-weight: 600; color: #A3ACB9;
+}
+.tab[aria-pressed="true"] { border-color: #7FB0FF; background: #1B2A44; color: #F1F3F6; }
+.ticker { font-size: 19px; font-weight: 700; }
+.company { font-size: 13px; color: #A3ACB9; }
+.name-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.level { display: flex; flex-direction: column; gap: 2px; }
+.level-name { font-size: 11px; color: #A3ACB9; }
+.level-value { font-size: 16px; font-weight: 600; }
+.level-pct { font-size: 12px; color: #A3ACB9; }
+
+.fall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fall-head { font-size: 11px; color: #A3ACB9; }
+.fall-row { font-size: 16px; font-weight: 600; border-top: 1px solid #2A303A; padding-top: 10px; }
+.fall-row > :first-child { font-weight: 700; }

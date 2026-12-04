@@ -1,0 +1,107 @@
+name: tests
+
+# The public copy of the pocket service and the agent hooks, tested the way the project's own CI tests them:
+# the dev image is built from services/pocket, the unit list runs offline (--network none, read-only mounts),
+# and a run that skips a test fails. The Postgres tests (services/pocket/tests/pg) are not run here, see
+# services/pocket/README.md.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pocket:
+    name: pocket
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the dev stage
+        run: docker build --target dev -t showcase-pocket-dev:ci services/pocket
+
+      - name: Run the unit list offline
+        run: |
+          set -o pipefail
+          rc=0
+          docker run --rm --network none \
+            -e PYTHONDONTWRITEBYTECODE=1 -e COVERAGE_FILE=/tmp/.coverage \
+            -e SERVICE_NAME=pocket-dev -e POCKET_EVENTS_ENABLED=false \
+            -e SCANNER_URL=http://scanner-dev:8005 -e SCORER_URL=http://scorer-dev:8007 \
+            -e REGIME_URL=http://market-regime-dev:8006 \
+            -v "$GITHUB_WORKSPACE/services/pocket:/app:ro" \
+            -v "$GITHUB_WORKSPACE/ci/migrations:/migrations:ro" \
+            -v "$GITHUB_WORKSPACE/ci/compose/docker-compose.yml:/compose/docker-compose.yml:ro" \
+            -v "$GITHUB_WORKSPACE/ci/pins:/pins:ro" \
+            showcase-pocket-dev:ci \
+            pytest \
+              tests/test_config.py \
+              tests/test_guard.py \
+              tests/test_health.py \
+              tests/test_limits.py \
+              tests/test_links.py \
+              tests/test_logs.py \
+              tests/test_migration.py \
+              tests/test_public.py \
+              tests/test_push.py \
+              tests/test_push_hosts.py \
+              tests/test_reds_tool.py \
+              tests/test_runtime.py \
+              tests/test_static.py \
+              tests/test_sources.py \
+              tests/test_feed.py \
+              tests/test_feeds.py \
+              tests/test_events.py \
+              -v -rs -p no:cacheprovider \
+            | tee pytest.log || rc=$?
+          exit "$rc"
+
+      - name: Fail on skipped tests
+        run: |
+          summary=$(grep -E '^=+ .*[0-9]+ (passed|failed|error).* in [0-9.]+s' pytest.log | tail -1)
+          if [ -z "$summary" ]; then echo "::error::no pytest summary line found"; exit 1; fi
+          echo "$summary"
+          if echo "$summary" | grep -qE 'skipped|xfailed|xpassed|deselected'; then
+            echo "::error::tests were skipped: $summary"; exit 1
+          fi
+
+      - name: The bell (static/app.js in node's test runner, offline)
+        run: |
+          rc=0
+          out=$(docker run --rm --network none -v "$GITHUB_WORKSPACE/services/pocket:/app:ro" -w /app node:20-alpine \
+            node --test --test-reporter=tap tests/js/bell.test.mjs) || rc=$?
+          echo "$out"
+          if [ "$rc" != 0 ]; then exit "$rc"; fi
+          if ! echo "$out" | grep -qx '# skipped 0'; then echo "::error::bell tests were skipped"; exit 1; fi
+          if ! echo "$out" | grep -qx '# todo 0'; then echo "::error::bell tests left as todo"; exit 1; fi
+
+      - name: The day page and the worker (static/day.js and static/sw.js in node, offline, zone Berlin)
+        run: |
+          rc=0
+          out=$(docker run --rm --network none -e TZ=Europe/Berlin -v "$GITHUB_WORKSPACE/services/pocket:/app:ro" \
+            -w /app node:20-alpine node --test --test-reporter=tap tests/js/page.test.mjs) || rc=$?
+          echo "$out"
+          if [ "$rc" != 0 ]; then exit "$rc"; fi
+          if ! echo "$out" | grep -qx '# skipped 0'; then echo "::error::page tests were skipped"; exit 1; fi
+          if ! echo "$out" | grep -qx '# todo 0'; then echo "::error::page tests left as todo"; exit 1; fi
+
+  hooks:
+    name: hooks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The gate's cases
+        run: python3 hooks/test_gate.py
+
+      - name: The secret guard's patterns
+        run: |
+          set -o pipefail
+          python3 hooks/test_block_secrets.py 2>&1 | tee unittest.log
+          if grep -qE 'skipped=|expected failures=|unexpected successes=' unittest.log; then
+            echo "::error::hook tests were skipped"; exit 1
+          fi

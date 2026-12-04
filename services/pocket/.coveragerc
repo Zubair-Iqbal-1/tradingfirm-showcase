@@ -1,0 +1,7 @@
+# Coverage for the CI job and the twin's pytest --cov runs: application code only. The data file lives in /tmp: the
+# twin mounts the source read-only (review mail 014), so nothing a run writes may land in /app.
+[run]
+data_file = /tmp/.coverage
+omit =
+    tests/*
+    tools/*

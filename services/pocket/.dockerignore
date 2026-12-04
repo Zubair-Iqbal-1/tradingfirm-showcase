@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+.git
+.DS_Store
+venv
+.venv
+*.md
+tests
+tools
+.coverage
+.pytest_cache

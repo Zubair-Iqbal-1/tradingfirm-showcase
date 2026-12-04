@@ -1,0 +1,7 @@
+# Dev/test-only dependencies (the Dockerfile's `dev` stage; never in the prod image). Pins as market-regime's.
+# The image installs requirements-dev.lock (with hashes), made from this file in the C2 probe.
+-r requirements.txt
+pytest==9.1.1
+pytest-asyncio==1.4.0
+pytest-cov==7.1.0
+pip-audit==2.9.0

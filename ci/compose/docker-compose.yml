@@ -1,0 +1,97 @@
+# The two pocket service blocks of the main project's docker-compose.yml, as committed there (comments trimmed).
+# The public copy has no compose stack: this file exists only because tests/test_config.py reads these two blocks
+# from /compose/docker-compose.yml to check that every setting is a compose line and that the twin's locks hold.
+services:
+  pocket:
+    profiles: ["pocket"]
+    build:
+      context: ./services/pocket
+      dockerfile: Dockerfile
+      target: prod
+    container_name: tf-pocket
+    ports:
+      - "127.0.0.1:8008:8008"
+      - "127.0.0.1:8009:8009"
+    environment:
+      SERVICE_NAME: pocket
+      POCKET_PUBLIC_URL: ${POCKET_PUBLIC_URL:-}
+      POCKET_DATABASE_URL: ${POCKET_DATABASE_URL:-}
+      POCKET_VAPID_PRIVATE_KEY: ${POCKET_VAPID_PRIVATE_KEY:-}
+      POCKET_VAPID_PUBLIC_KEY: ${POCKET_VAPID_PUBLIC_KEY:-}
+      POCKET_VAPID_SUBJECT: ${POCKET_VAPID_SUBJECT:-}
+      SCANNER_URL: http://scanner:8005
+      SCORER_URL: http://scorer:8007
+      REGIME_URL: http://market-regime:8006
+      POCKET_EVENTS_ENABLED: "true"
+      POCKET_PUBLIC_PORT: "8008"
+      POCKET_INTERNAL_PORT: "8009"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8009/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  pocket-dev:
+    profiles: ["dev"]
+    build:
+      context: ./services/pocket
+      dockerfile: Dockerfile
+      target: dev
+    container_name: tf-pocket-dev
+    ports:
+      - "127.0.0.1:8018:8008"
+      - "127.0.0.1:8019:8009"
+    volumes:
+      - ./services/pocket:/app:ro
+      - ./infra/supabase/migrations:/migrations:ro
+      - ./docker-compose.yml:/compose/docker-compose.yml:ro
+      - ./services/market-regime/scheduler.py:/pins/market-regime/scheduler.py:ro
+      - ./services/market-regime/narrative/rules.py:/pins/market-regime/narrative/rules.py:ro
+    environment:
+      SERVICE_NAME: pocket-dev
+      POCKET_PUBLIC_URL: ${POCKET_DEV_PUBLIC_URL:-}
+      POCKET_DATABASE_URL: ${POCKET_DEV_DATABASE_URL:-}
+      POCKET_VAPID_PRIVATE_KEY: ${POCKET_DEV_VAPID_PRIVATE_KEY:-}
+      POCKET_VAPID_PUBLIC_KEY: ${POCKET_DEV_VAPID_PUBLIC_KEY:-}
+      POCKET_VAPID_SUBJECT: ${POCKET_DEV_VAPID_SUBJECT:-}
+      SCANNER_URL: http://scanner-dev:8005
+      SCORER_URL: http://scorer-dev:8007
+      REGIME_URL: http://market-regime-dev:8006
+      POCKET_EVENTS_ENABLED: "false"
+      POCKET_PUBLIC_PORT: "8008"
+      POCKET_INTERNAL_PORT: "8009"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8009/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    restart: "no"
+    mem_limit: 256m
+    memswap_limit: 256m

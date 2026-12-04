@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PocketTrading">
+<title>PocketTrading</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+<script src="day.js" defer></script>
+</head>
+<body>
+<main class="page">
+
+<header class="head">
+  <div class="head-text">
+    <div class="brand">PocketTrading</div>
+    <div class="quiet small" id="updated">Loading…</div>
+  </div>
+  <button class="bell" id="bell" type="button" aria-label="Notifications">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F1F3F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+  </button>
+</header>
+<p class="bell-words quiet small" id="bell-words" aria-live="polite"></p>
+
+<p class="banner" id="banner" hidden></p>
+
+<section class="card install" id="install" aria-label="Get notifications on this phone" hidden></section>
+
+<nav class="daybar" aria-label="Day">
+  <button class="arrow" id="prev" type="button" aria-label="Previous day" disabled>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+  </button>
+  <div class="daybar-mid">
+    <div class="day-date" id="day-date"></div>
+    <div class="quiet small" id="day-label"></div>
+  </div>
+  <button class="arrow" id="next" type="button" aria-label="Next day" disabled>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+  </button>
+</nav>
+
+<div class="sections" id="sections"></div>
+
+<p class="notice">Not investment advice. Information only, made by an automated system. Prices can be late or wrong. Trading can lose money. You decide your own trades.</p>
+
+</main>
+</body>
+</html>
