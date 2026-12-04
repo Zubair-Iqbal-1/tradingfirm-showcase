@@ -50,9 +50,14 @@ The actual rule files the agents load are in [`process/`](process/):
 | ![Health](screenshots/04-health.jpg) Every failed check is shown, never hidden | ![Stock](screenshots/05-stock-plan.jpg) Each decision names the rule behind it |
 | ![Scorer](screenshots/06-scorer-health.jpg) A nightly job that reports on its own run | ![Spend](screenshots/07-llm-spend.jpg) LLM spend and daily caps, per call |
 
-## Coming next
+## Code and CI
 
-One full service with its test suite running in CI in this repository.
+[![tests](https://github.com/Zubair-Iqbal-1/tradingfirm-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/Zubair-Iqbal-1/tradingfirm-showcase/actions/workflows/tests.yml)
+
+- [`services/pocket`](services/pocket): one full service, the phone view, with its unit and front-end tests
+  running in CI on every push.
+- [`hooks/`](hooks): the guard-rail hooks that keep the coding agents away from secrets and production, with
+  their tests.
 
 ## Contact
 
