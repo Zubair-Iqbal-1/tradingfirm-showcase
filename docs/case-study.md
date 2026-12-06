@@ -6,10 +6,11 @@ Zubair Iqbal · as of 4 Dec 2026
 
 In three months, September to early December 2026, I led the build of a production market-analysis platform in a stack and a domain that were both new to me, by directing AI coding agents under an engineering process I designed. It runs daily in a private production environment.
 
+- **Control:** AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself.
+- **Proof:** in one feature the reviewer planted 38 faults and the tests caught 37, after a first round at 20 of 28 was sent back. That feature went from the first line of its spec to reviewed code in three days. The [trail is public](../examples/pocket-trading/).
 - **Scale:** six backend services, a 24-page dashboard and 2,375 commits between September and 3 Dec 2026, on top of a one-day prototype from July.
 - **Quality:** about 10,400 Python test functions and 1,290 web test cases, run by CI on every push.
-- **AI cost:** the coding agents ran on one standard Claude subscription, with no API-scale coding bill. The product's own LLM calls are metered separately, per call, with daily caps.
-- **Control:** AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself.
+- **AI cost:** the coding agents ran on one standard AI subscription, with no API-scale coding bill. The product's own LLM calls are metered separately, per call, with daily caps.
 
 ## The problem
 
@@ -45,7 +46,7 @@ A chunk passes only when its tests would actually catch a broken rule, not when 
 
 - **CI on every push and pull request.** It fails on any failed or skipped test. Tests never touch the network; every vendor and the LLM are mocked.
 - **Fault injection.** The reviewer breaks each rule on purpose and checks that a test fails. Under 90 % of faults caught sends the chunk back.
-- **Seven rated fields.** Code, architecture, tests, requirements met, security, server readiness and scale. A feature closes only when every field reaches 95 out of 100.
+- **Seven rated fields.** Code, architecture, tests, requirements met, security, server readiness and scale. A chunk goes back on a blocker or a field under 90. A field from 90 to 94 passes only with a dated fix row. A feature closes only when every field reaches 95 out of 100.
 - **Real database tests.** SQL rules run on a throwaway Postgres, never only on a Python stand-in.
 - **A hand test on the twin.** Each chunk includes one real run through the dev twin, with its output pasted into the log.
 - **Safe deploys.** New images are checked in a throwaway container first, and each deploy keeps a rollback tag.
@@ -70,7 +71,7 @@ Each problem below became a written rule, so the same mistake cannot pass review
 | Measure | Value on 3 Dec 2026 |
 | --- | --- |
 | Build time | September to 3 Dec 2026, after a one-day prototype on 17 Jul |
-| AI coding subscription | one standard Claude plan for the three months |
+| AI coding subscription | one standard AI subscription for the three months |
 | Commits | 2,375 in the three months, 1,556 of them in November |
 | Application code | about 127,000 lines of Python and 59,000 lines of web code |
 | Test code | about 254,000 lines; 10,400 Python test functions in 516 files; 1,290 web test cases |
