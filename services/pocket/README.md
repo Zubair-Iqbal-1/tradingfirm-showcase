@@ -83,8 +83,9 @@ under [`ci/`](../../ci):
 `tests/pg` checks the migration, grants and queries against a real Postgres 16. In the project, CI starts a
 throwaway Postgres on an internal Docker network, creates two databases with two roles, applies migration 038
 twice to each, and only then runs the tests. The tests' own conftest refuses `localhost` and the usual service
-names, so a plain GitHub service container is not enough. Rebuilding that setup was not quick, so the tests are
-included as code but are not run by this repository's workflow.
+names, so a plain GitHub service container cannot stand in for that setup, and this repository's workflow does not
+rebuild it. The tests are included as code. Their counts in the project (13, then 23, then 26 passing) are in
+[`examples/pocket-trading`](../../examples/pocket-trading/README.md).
 
 ## What was removed for the public copy
 

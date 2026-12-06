@@ -29,6 +29,8 @@ Nothing else was changed.
 | Chunk 2-lite | 225 → 350 | 13 → 23 | bell 27 → 28, page 0 → 10 | **FIX 84 → PASS 94** |
 | Later small chunks | 350 → 377 | 23 → 26 | 38 → 60 | no round (mails 027–029); PASS 96; PASS 95 |
 
+A pass under 95 carries dated fix rows; a feature closes only when every field is at 95 or more ([`process/agent-system.md`](../../process/agent-system.md), §7).
+
 Chunk 1's seven fields were code 94, architecture 95, tests 95, as-required 94, security 94, VPS-ready 95 and
 100k-ready 95. In round 2 of chunk 1 the tests caught 37 of the reviewer's 38 injected faults. In chunk 2-lite,
 round 1 found two blockers: a manual check with no slot time blanked two sessions' market state, and no state was
