@@ -12,10 +12,12 @@ AI agents wrote the code. I defined the product, approved every spec, and made e
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>37 of 38</h3>planted faults caught by the tests in one feature, after a first round at 20 of 28 was sent back</td>
-<td align="center" width="25%"><h3>25 %</h3>lower cost per AI verdict call, after measuring every call and adding prompt caching</td>
-<td align="center" width="25%"><h3>3 days</h3>from the first line of the spec to reviewed, tested code for one feature</td>
-<td align="center" width="25%"><h3>8</h3>real failures found during the build, each one now a written rule</td>
+<td align="center" valign="top" width="50%"><h3>37 of 38</h3>planted faults caught by the tests in one feature. The first round caught 20 of 28 and was sent back.</td>
+<td align="center" valign="top" width="50%"><h3>25 %</h3>lower cost per AI verdict call, after measuring every call and adding prompt caching</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><h3>3 days</h3>from the first line of the spec to reviewed, tested code for one feature</td>
+<td align="center" valign="top" width="50%"><h3>8</h3>real failures found during the build, each one now a written rule</td>
 </tr>
 </table>
 
