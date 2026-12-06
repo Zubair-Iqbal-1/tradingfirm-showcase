@@ -4,7 +4,7 @@ Zubair Iqbal · as of 4 Dec 2026
 
 ## Summary
 
-In three months, September to early December 2026, I led the build of a production market-analysis platform in a stack and a domain that were both new to me, by directing AI coding agents under an engineering process I designed. It runs daily in a private production environment.
+In three months, September to early December 2026, I led the build of a production market-analysis platform in a stack and a domain that were both new to me, by directing AI coding agents under an engineering process I designed. It runs daily in a private production environment, and a small private group, 5+ people, uses it every day.
 
 - **Control:** AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself.
 - **Proof:** in one feature the reviewer planted 38 faults and the tests caught 37, after a first round at 20 of 28 was sent back. That feature went from the first line of its spec to reviewed code in three days. The [trail is public](../examples/pocket-trading/).

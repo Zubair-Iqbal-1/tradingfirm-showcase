@@ -2,14 +2,14 @@
 
 ### AI coding agents say "done" when it isn't. I designed the process that catches them, and used it to deliver a six-service production platform in three months.
 
-AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself.
+AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself. It runs every trading day, and a small private group uses it daily.
 
 ![The six steps every feature goes through: brief, spec, my approval, coder agent, reviewer agent, human gate](media/process.gif)
 
 <table>
 <tr>
 <td align="center" width="25%"><h3>37 of 38</h3>planted faults caught by the tests in one feature, after a first round at 20 of 28 was sent back</td>
-<td align="center" width="25%"><h3>25 %</h3>lower cost per AI call, after measuring every call and adding prompt caching</td>
+<td align="center" width="25%"><h3>25 %</h3>lower cost per AI verdict call, after measuring every call and adding prompt caching</td>
 <td align="center" width="25%"><h3>3 days</h3>from the first line of the spec to reviewed, tested code for one feature</td>
 <td align="center" width="25%"><h3>8</h3>real failures found during the build, each one now a written rule</td>
 </tr>
@@ -28,7 +28,7 @@ AI agents wrote the code. I defined the product, approved every spec, and made e
 ## In 60 seconds
 
 - **Who.** Zubair Iqbal, software engineer in Berlin, 5+ years shipping software: Unity and C#, real-time multiplayer on a live mobile title, and founder of a small software studio where I led 4–5 engineers and designers on client web and mobile projects.
-- **What.** TradingFirm is a market-analysis platform for US stocks: six backend services, a 24-page dashboard, and LLM analysis in which every number is computed in code. It is in production and runs every trading day, in a private environment.
+- **What.** TradingFirm is a market-analysis platform for US stocks: six backend services, a 24-page dashboard, and LLM analysis in which every number is computed in code. It is in production and runs every trading day. A small private group, 5+ people, uses it daily, mostly through the phone view.
 - **My role.** Product owner and project lead. I directed AI coding agents under an engineering process I designed, in a stack that was new to me (Python, FastAPI, Postgres, Redis, Next.js).
 - **Looking for.** AI delivery lead, technical project manager (AI) or AI solutions roles. Berlin on site or hybrid, or remote.
 - **Contact.** [LinkedIn](https://www.linkedin.com/in/zubair-iqbal-00013354)
@@ -40,11 +40,18 @@ The method is not tied to trading. It fits any project where the hard part is co
 | You want | How this process gives it |
 | --- | --- |
 | AI speed without AI risk | The agents cannot push, deploy, run a migration or make a paid call. A tested hook turns each of those into a prompt that only a person can approve. |
-| A known AI bill | Every paid AI call is a ledger row under a daily cap. Measuring showed that a batch cost $0.039 against a planned $0.030; prompt caching then cut the cost of a call by 25 %. The coding agents ran on one standard AI subscription, with no API-scale coding bill. |
+| A known AI bill | Every paid AI call is a ledger row under a daily cap. Measuring showed that a batch cost $0.039 against a planned $0.030; prompt caching then cut the cost of a verdict call by 25 %. The coding agents ran on one standard AI subscription, with no API-scale coding bill. |
 | Work you can check | Each feature has a written spec, a build log with test counts and an independent review. Nothing rests on an agent saying "done". |
 | No lock-in | Each vendor sits behind one adapter, so changing a data plan or an LLM provider is a setting, not a rewrite. |
 | Work that survives a handover | All state lives in the repository. A new agent, or a new engineer, continues from one line: `build <part>`. |
 | Pace | The phone view went from the first line of its spec to reviewed code with 350 unit tests in three days (27–29 Nov 2026). |
+
+**What you can hire me for.**
+
+- **A build, delivered this way.** You bring the product idea; I run the brief, the specs, the agents and the gates, and you approve what ships.
+- **This process, set up in your team's repository.** The rule book, the reviewer agent and the guard-rail hooks, fitted to your stack and your approval rules.
+
+Message me on [LinkedIn](https://www.linkedin.com/in/zubair-iqbal-00013354).
 
 ## What the process caught
 
@@ -95,9 +102,8 @@ The actual rule files the agents load are in [`process/`](process/):
 
 ## Limits, stated plainly
 
-- **One user so far.** It runs daily in a private environment, for me. It has not served outside users.
+- **A small private group, not the public.** I and a few friends, 5+ people, use it every day to follow the market. It has not been opened to outside users.
 - **I did not hand-write this code.** I own the product, the architecture decisions, the process and every approval, and I can walk through any service at that level.
-- **The phone view is built and reviewed, not yet deployed.** Its code, tests and review trail are the ones shown here.
 - **The hooks are a guard, not a sandbox.** A script file that deploys from inside gets past them; [`hooks/README.md`](hooks/README.md) says so.
 - **This repository's CI runs the unit and front-end tests.** The Postgres tests are included as code. They need the project's own two-database setup and are not run here.
 - **No trading results are shown, by choice.** This is an engineering showcase, not investment advice.
@@ -139,6 +145,7 @@ python3 hooks/test_block_secrets.py
 | Build time | September to December 2026, after a one-day prototype in July |
 | Backend | 6 services: Python 3.12, FastAPI, Postgres 16, Redis 7, Docker Compose |
 | Front end | Next.js dashboard, 24 pages |
+| Users | 5+ people daily, a private group |
 | Tests | about 10,400 Python test functions and 1,290 web test cases, CI on every push |
 | Written specs | 70 |
 | Logged decisions | about 250, append-only |
