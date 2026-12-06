@@ -4,6 +4,10 @@
 
 AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself. It runs every trading day, and a small private group uses it daily.
 
+> "I check it on my phone every trading day. It explains what the market is doing in plain words, and I understand the market better than I did before."
+>
+> — Alexander, CEO of a clothing brand, one of the platform's daily users
+
 ![The six steps every feature goes through: brief, spec, my approval, coder agent, reviewer agent, human gate](media/process.gif)
 
 <table>
