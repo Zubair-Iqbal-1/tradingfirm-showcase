@@ -8,7 +8,7 @@ In three months, September to early December 2026, I led the build of a producti
 
 - **Scale:** six backend services, a 24-page dashboard and 2,375 commits between September and 3 Dec 2026, on top of a one-day prototype from July.
 - **Quality:** about 10,400 Python test functions and 1,290 web test cases, run by CI on every push.
-- **AI cost:** $400 for the coding agents. The build ran on a standard Claude subscription: two months on the $100 plan and one month on the $200 plan. The product's own LLM calls are metered separately, per call, with daily caps.
+- **AI cost:** the coding agents ran on one standard Claude subscription, with no API-scale coding bill. The product's own LLM calls are metered separately, per call, with daily caps.
 - **Control:** AI agents wrote the code. I defined the product, approved every spec, and made every push and every production step myself.
 
 ## The problem
@@ -70,7 +70,7 @@ Each problem below became a written rule, so the same mistake cannot pass review
 | Measure | Value on 3 Dec 2026 |
 | --- | --- |
 | Build time | September to 3 Dec 2026, after a one-day prototype on 17 Jul |
-| AI coding subscription | $400: two months at $100 and one month at $200 |
+| AI coding subscription | one standard Claude plan for the three months |
 | Commits | 2,375 in the three months, 1,556 of them in November |
 | Application code | about 127,000 lines of Python and 59,000 lines of web code |
 | Test code | about 254,000 lines; 10,400 Python test functions in 516 files; 1,290 web test cases |
