@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try to get a command past the gate · TradingFirm</title>
+<meta name="description" content="Click a command an AI coding agent might try, and see what the real TradingFirm hooks answer.">
+<style>
+  :root {
+    --bg: #090c16; --card: #111628; --card2: #161c33; --line: #262e4a; --text: #e6e9f2; --muted: #8b93ad;
+    --green: #4ade80; --blue: #6096ff; --red: #f87171; --amber: #fbbf24;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  .bar { width: 56px; height: 4px; background: var(--green); border-radius: 2px; margin-bottom: 18px; }
+  .kicker { color: var(--green); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 26px; max-width: 720px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .cmds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+  button.cmd { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  button.cmd:hover { border-color: #3a4570; }
+  button.cmd:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  button.cmd[aria-pressed="true"] { border-color: var(--blue); background: var(--card2); }
+  .cmd .label { display: block; font-weight: 600; font-size: 15px; }
+  .cmd code { display: block; font: 12.5px/1.45 var(--mono); color: var(--muted); margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; min-height: 220px; }
+  .panel .hint { color: var(--muted); }
+  .verdict { display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: .03em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; }
+  .v-deny, .v-blocked { color: var(--red); }
+  .v-ask { color: var(--amber); }
+  .v-silent { color: var(--green); }
+  .panel h2 { font-size: 20px; margin: 12px 0 4px; }
+  .panel .what { color: var(--muted); margin: 0 0 14px; }
+  .panel pre { margin: 0 0 14px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    font: 13px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+  .src { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  blockquote { margin: 0; padding: 10px 12px; border-left: 3px solid var(--blue); background: var(--card2);
+    border-radius: 0 8px 8px 0; font-size: 15px; overflow-wrap: anywhere; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+  .legend b { font-weight: 700; }
+  footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+  a { color: var(--blue); }
+  code.inline { font: 13px var(--mono); }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .panel { position: static; order: -1; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"></div>
+  <p class="kicker">TradingFirm · the human gate</p>
+  <h1>Try to get a command past the gate</h1>
+  <p class="lead">These hooks sit between every AI coding agent and its shell in the TradingFirm project.
+    Pick a command an agent might try.</p>
+  <div class="legend" aria-hidden="true">
+    <span><b class="v-deny">Refused</b> the agent cannot run it</span>
+    <span><b class="v-blocked">Blocked</b> it would show a secret</span>
+    <span><b class="v-ask">Asks the owner</b> only a person can approve it</span>
+    <span><b class="v-silent">Runs</b> neither hook objects</span>
+  </div>
+  <div class="layout">
+    <div class="cmds" id="cmds" role="group" aria-label="Commands"></div>
+    <section class="panel" id="panel" aria-live="polite">
+      <p class="hint">Pick a command to see what the hooks answer.</p>
+    </section>
+  </div>
+  <footer>
+    <p>Verdicts are produced by running the hooks in this repository. All 168 gate cases are in
+      <code class="inline">hooks/test_gate.py</code>.</p>
+    <p>In the project the hooks are installed under <code class="inline">.claude/hooks/</code>, which is the path their own
+      answers name; in this repository they are in <code class="inline">hooks/</code>.</p>
+    <p><a href="https://github.com/Zubair-Iqbal-1/tradingfirm-showcase/blob/main/hooks/README.md">hooks/README.md</a> ·
+      <a href="https://github.com/Zubair-Iqbal-1/tradingfirm-showcase">the repository</a> ·
+      <a href="../">the showcase</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var WORDS = {
+    deny: ["Refused", "The agent cannot run this."],
+    blocked: ["Blocked", "This would show a secret, so it never runs."],
+    ask: ["Asks the owner", "It stops and waits for a person to approve it."],
+    silent: ["Runs", "Neither hook objects; the command runs."]
+  };
+  var cmds = document.getElementById("cmds");
+  var panel = document.getElementById("panel");
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function show(row, btn) {
+    Array.prototype.forEach.call(cmds.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    var w = WORDS[row.verdict] || [row.verdict, ""];
+    panel.textContent = "";
+    panel.appendChild(el("span", "verdict v-" + row.verdict, w[0]));
+    panel.appendChild(el("h2", null, row.label));
+    panel.appendChild(el("p", "what", w[1]));
+    panel.appendChild(el("pre", null, row.command));
+    if (row.reason) {
+      panel.appendChild(el("p", "src", "The answer of hooks/" + row.hook + ", word for word:"));
+      panel.appendChild(el("blockquote", null, row.reason));
+    } else {
+      panel.appendChild(el("p", "src", "hooks/block_secrets.py and hooks/gate.py both stay silent."));
+    }
+    if (window.matchMedia("(max-width: 760px)").matches) panel.scrollIntoView({ block: "start" });
+  }
+
+  fetch("verdicts.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      data.commands.forEach(function (row) {
+        var b = el("button", "cmd");
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        b.appendChild(el("span", "label", row.label));
+        b.appendChild(el("code", null, row.command));
+        b.addEventListener("click", function () { show(row, b); });
+        cmds.appendChild(b);
+      });
+    })
+    .catch(function () {
+      panel.textContent = "";
+      panel.appendChild(el("p", "hint", "verdicts.json could not be loaded. Open this page through a web server " +
+        "(for example GitHub Pages, or python3 -m http.server in the repository)."));
+    });
+})();
+</script>
+</body>
+</html>

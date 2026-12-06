@@ -1,5 +1,7 @@
 # hooks — the guard rails around the coding agents
 
+**[Try them in the browser](https://zubair-iqbal-1.github.io/tradingfirm-showcase/demo/):** click a command an agent might try and see what these hooks answer.
+
 TradingFirm is built by several Claude Code chats working in one repository next to a live stack. These
 `PreToolUse` hooks sit between every agent and its Bash tool: Claude Code sends them the command as JSON on stdin
 before it runs, and the hook refuses it, asks the owner for a click, or stays silent.

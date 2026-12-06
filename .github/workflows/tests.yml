@@ -105,3 +105,8 @@ jobs:
           if grep -qE 'skipped=|expected failures=|unexpected successes=' unittest.log; then
             echo "::error::hook tests were skipped"; exit 1
           fi
+
+      - name: The gate demo's verdicts match a fresh run of the hooks
+        run: |
+          python3 tools/build_gate_demo.py --out "$RUNNER_TEMP/verdicts.json"
+          diff -u demo/verdicts.json "$RUNNER_TEMP/verdicts.json"

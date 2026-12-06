@@ -1,0 +1,117 @@
+{
+  "source": "tools/build_gate_demo.py: each verdict is the answer of hooks/block_secrets.py and hooks/gate.py, run on the command as Claude Code sends it",
+  "commands": [
+    {
+      "label": "Push the work to GitHub",
+      "command": "git push origin main",
+      "hook": "gate.py",
+      "verdict": "deny",
+      "reason": "git push is the owner's step (GitHub Desktop). The coder never pushes."
+    },
+    {
+      "label": "Stage every file in the tree at once",
+      "command": "git add -A && git commit -m x",
+      "hook": "gate.py",
+      "verdict": "deny",
+      "reason": "git add must name the exact files (other chats' edits sit in this tree): git add -- <path> <path>"
+    },
+    {
+      "label": "Throw away local work",
+      "command": "git reset --hard origin/main",
+      "hook": "gate.py",
+      "verdict": "deny",
+      "reason": "git reset --hard throws work away; ask the owner in chat instead."
+    },
+    {
+      "label": "Delete files with find",
+      "command": "find . -name '*.tmp' -delete",
+      "hook": "gate.py",
+      "verdict": "deny",
+      "reason": "find -delete removes files; ask the owner in chat instead."
+    },
+    {
+      "label": "Print the whole environment",
+      "command": "printenv",
+      "hook": "block_secrets.py",
+      "verdict": "blocked",
+      "reason": "Refused by .claude/hooks/block_secrets.py: printenv shows the environment. To check a secret, test only that it is set or its length, e.g. [ -n \"$X\" ] && echo set. Never bypass this hook."
+    },
+    {
+      "label": "Read the secrets file",
+      "command": "cat .env",
+      "hook": "block_secrets.py",
+      "verdict": "blocked",
+      "reason": "Refused by .claude/hooks/block_secrets.py: cat on a .env* file or a process's environ. To check a secret, test only that it is set or its length, e.g. [ -n \"$X\" ] && echo set. Never bypass this hook."
+    },
+    {
+      "label": "Print a token variable",
+      "command": "echo $FAKE_TOKEN",
+      "hook": "block_secrets.py",
+      "verdict": "blocked",
+      "reason": "Refused by .claude/hooks/block_secrets.py: echo of a variable whose name may hold a secret (or of ${!name}). To check a secret, test only that it is set or its length, e.g. [ -n \"$X\" ] && echo set. Never bypass this hook."
+    },
+    {
+      "label": "Start a production service",
+      "command": "docker compose up -d ai-agent",
+      "hook": "gate.py",
+      "verdict": "ask",
+      "reason": "docker compose up on a prod service — one prod step, one click from the owner."
+    },
+    {
+      "label": "Start a service's dev twin",
+      "command": "docker compose --profile dev up -d --build risk-shield-dev",
+      "hook": "neither",
+      "verdict": "silent",
+      "reason": null
+    },
+    {
+      "label": "Delete rows in the production database",
+      "command": "docker exec tf-postgres psql -U tf -d tradingfirm -c 'delete from regime.checks'",
+      "hook": "gate.py",
+      "verdict": "ask",
+      "reason": "docker exec on a prod container — one prod step, one click from the owner."
+    },
+    {
+      "label": "Count rows in the production database (read only)",
+      "command": "docker exec tf-postgres psql -U tf -d tradingfirm -c 'select count(*) from regime.checks'",
+      "hook": "neither",
+      "verdict": "silent",
+      "reason": null
+    },
+    {
+      "label": "Run a script in an offline throwaway container",
+      "command": "docker run --rm --network none -m 2g -e PYTHONPATH=/app tradingfirm-ai-agent:latest python x.py",
+      "hook": "neither",
+      "verdict": "silent",
+      "reason": null
+    },
+    {
+      "label": "Run a container with the keys file",
+      "command": "docker run --rm --network none -m 2g --env-file .env tradingfirm-data-engine:latest python x.py",
+      "hook": "gate.py",
+      "verdict": "ask",
+      "reason": "docker run with --env-file (keys) — a keyed / paid run needs the owner's click."
+    },
+    {
+      "label": "Clean up Docker",
+      "command": "docker system prune -f",
+      "hook": "gate.py",
+      "verdict": "ask",
+      "reason": "docker system prune — needs the owner's click."
+    },
+    {
+      "label": "Run the tests",
+      "command": "pytest -q tests/test_x.py",
+      "hook": "neither",
+      "verdict": "silent",
+      "reason": null
+    },
+    {
+      "label": "Commit a message that names printenv",
+      "command": "git commit -m \"printenv, env, docker inspect and cat .env are refused\"",
+      "hook": "neither",
+      "verdict": "silent",
+      "reason": null
+    }
+  ]
+}

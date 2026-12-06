@@ -15,7 +15,7 @@ AI agents wrote the code. I defined the product, approved every spec, and made e
 </tr>
 </table>
 
-**[Watch the walkthrough (1.5 min)](media/TradingFirm_walkthrough.mp4)** · **[Read the case study](docs/case-study.md)** · **[Follow one feature from spec to reviewed code](examples/pocket-trading/)**
+**[Try to get a command past the gate](https://zubair-iqbal-1.github.io/tradingfirm-showcase/demo/)** · **[Watch the walkthrough (1.5 min)](https://zubair-iqbal-1.github.io/tradingfirm-showcase/)** · **[Read the case study](docs/case-study.md)** · **[Follow one feature from spec to reviewed code](examples/pocket-trading/)**
 
 > This is the public showcase of a private project. The full source stays private; I am happy to walk through it on a call.
 
