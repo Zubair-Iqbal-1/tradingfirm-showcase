@@ -41,6 +41,7 @@ The actual rule files the agents load are in [`process/`](process/):
 - [`pre-review.md`](process/pre-review.md): the checklist a coder ticks before calling the reviewer
 - [`reviewer-agent.md`](process/reviewer-agent.md): the reviewer's instructions
 - [`examples/spec-ci-coverage.md`](examples/spec-ci-coverage.md): one real spec, as approved
+- [`examples/pocket-trading/`](examples/pocket-trading/): one feature followed from spec to reviewed code
 
 ## Screens
 
