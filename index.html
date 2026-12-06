@@ -29,12 +29,23 @@
     background: var(--card); border-radius: 0 12px 12px 0; }
   .quote p { margin: 0 0 6px; }
   .quote footer { border: 0; padding: 0; }
+  .who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+    margin: 0 0 26px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .who p { margin: 0; color: var(--muted); font-size: 15px; }
+  .who b { color: var(--text); font-weight: 600; }
+  .btn { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--blue); color: var(--bg);
+    font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .btn:hover, .btn:focus-visible { background: var(--green); outline: none; }
   footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 14px; }
   @media (max-width: 700px) { .links { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main>
+  <div class="who">
+    <p><b>Zubair Iqbal</b> · Software engineer, Berlin · 5+ years (Unity/C#, multiplayer)</p>
+    <a class="btn" href="https://www.linkedin.com/in/zubair-iqbal-00013354">Contact on LinkedIn</a>
+  </div>
   <div class="bar"></div>
   <p class="kicker">TradingFirm · showcase</p>
   <h1>AI coding agents say “done” when it isn’t.</h1>

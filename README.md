@@ -30,6 +30,7 @@ AI agents wrote the code. I defined the product, approved every spec, and made e
 | A recruiter | [In 60 seconds](#in-60-seconds) | 1 min |
 | A CEO or a client | [What this means for your project](#what-this-means-for-your-project) | 2 min |
 | An engineer | [Check it yourself](#check-it-yourself) | 5 min |
+| A QA or test lead | [How it is tested](#how-it-is-tested) | 2 min |
 
 ## In 60 seconds
 
@@ -46,7 +47,7 @@ The method is not tied to trading. It fits any project where the hard part is co
 | You want | How this process gives it |
 | --- | --- |
 | AI speed without AI risk | The agents cannot push, deploy, run a migration or make a paid call. A tested hook turns each of those into a prompt that only a person can approve. |
-| A known AI bill | Every paid AI call is a ledger row under a daily cap. Measuring showed that a batch cost $0.039 against a planned $0.030; prompt caching then cut the cost of a verdict call by 25 %. The coding agents ran on one standard AI subscription, with no API-scale coding bill. |
+| A known AI bill | Every paid AI call is a ledger row under a daily cap (LLM cost observability). Measuring showed that a batch cost $0.039 against a planned $0.030; prompt caching then cut the cost of a verdict call by 25 %. The coding agents ran on one standard AI subscription, with no API-scale coding bill. |
 | Work you can check | Each feature has a written spec, a build log with test counts and an independent review. Nothing rests on an agent saying "done". |
 | No lock-in | Each vendor sits behind one adapter, so changing a data plan or an LLM provider is a setting, not a rewrite. |
 | Work that survives a handover | All state lives in the repository. A new agent, or a new engineer, continues from one line: `build <part>`. |
@@ -66,7 +67,7 @@ Each problem below became a written rule, so the same mistake cannot pass review
 | What went wrong | What changed |
 | --- | --- |
 | An AI agent reported wrong test counts in three completion reports | Counts are measured from test output and recomputed by the reviewer, never taken from a report |
-| A database JSON column was read as text, one letter at a time; 1,457 passing unit tests missed it | Every chunk needs a real run on the dev twin, and JSON readers are tested with the exact shape Postgres returns |
+| A database JSON column was read as text, one letter at a time; 1,457 passing unit tests missed it | Every chunk needs a real run on the dev twin (an isolated staging copy), and JSON readers are tested with the exact shape Postgres returns |
 | Two agent sessions shared one git staging area, and one commit carried ten of the other's files | Commits name exact file paths only; the hook refuses broad adds |
 | Tests with hard-coded dates would have failed once the real date passed them | Clock injection, verified with simulated runs through September 2027 |
 | The planned LLM cost per batch was $0.030; the measured cost was $0.039 | Every paid call is a ledger row with daily caps; prompt caching cut a verdict call from $0.0190 to $0.0142 |
@@ -75,12 +76,14 @@ All eight are in the [case study](docs/case-study.md#problems-found-and-fixed).
 
 ## How every feature is built
 
+Every feature goes through six steps in a spec-driven, multi-agent workflow: a coder agent and an independent reviewer agent.
+
 1. **Brief.** A review chat interviews me and writes down what is in, what is out, and the budget for paid calls.
 2. **Spec.** The coder agent writes a spec before any code. Each failure case names the test that proves it, and an independent reviewer agent must pass the spec.
 3. **My approval.** Nothing is built before it.
 4. **Coder agent.** It builds in small chunks: code, tests, one commit, and a log with test counts before and after.
-5. **Reviewer agent.** It has read-only tools and no view of the coder's chat. It recomputes every number, plants faults to prove that the tests catch them, and rates seven fields.
-6. **Human gate.** A hook turns every push, deploy, migration and paid call into a prompt that only I can approve.
+5. **Reviewer agent.** It has read-only tools and no view of the coder's chat. It recomputes every number, plants faults (fault injection, also called mutation testing) to prove that the tests catch them, and rates seven fields.
+6. **Human gate (human-in-the-loop approval).** A hook turns every push, deploy, migration and paid call into a prompt that only I can approve.
 
 **How a chunk passes.** A blocker, a field under 90, or under 90 % of the planted faults caught sends the chunk back. A field from 90 to 94 passes only with a dated fix row. A feature closes when every field is at 95 or more. That is why the example trail shows passes at 93 and 94, with fixes still owed.
 
@@ -94,11 +97,21 @@ The actual rule files the agents load are in [`process/`](process/):
 - [`examples/spec-ci-coverage.md`](examples/spec-ci-coverage.md): one real spec, as approved
 - [`examples/pocket-trading/`](examples/pocket-trading/): one feature followed from spec to reviewed code
 
+## Built, tested, deployed, secured, maintained
+
+| | |
+| --- | --- |
+| **Built** | Python 3.12, FastAPI, Postgres 16, Redis 7 and a Next.js front end. Six backend services, one schema per service; they talk only over HTTP and Redis pub/sub. |
+| <a id="how-it-is-tested"></a>**Tested** | About 10,400 Python test functions and 1,290 web test cases. CI fails on any failed or skipped test. Fault injection: under 90 % of planted faults caught sends a chunk back. SQL rules run on a throwaway Postgres. Each chunk includes one real run on the dev twin. |
+| **Deployed** | Docker Compose. New images are checked in a throwaway container first, and each deploy keeps a rollback tag. 39 database migrations, all re-runnable. A person approves every deploy and every migration. |
+| **Secured** | The agents cannot push, deploy, run a migration or print a secret; the hooks that enforce it are tested by 168 gate cases and 16 secret-blocking cases. Dev twins run with empty keys and zero paid-call caps. |
+| **Maintained** | A scheduled pipeline stores a reason for every skipped step. A nightly job reports on its own run. Every data provider is kept under its limit. Every paid LLM call is a ledger row under daily caps. About 250 decisions logged, append-only. A new agent or engineer continues from one line: `build <part>`. |
+
 ## Decisions I made, and why
 
 | Decision | Why |
 | --- | --- |
-| The LLM never supplies a number. Price levels, risk figures and position sizes are computed in code, and an answer that breaks the contract is rejected whole. | A wrong number from a model looks exactly like a right one. |
+| The LLM never supplies a number. Price levels, risk figures and position sizes are computed in code, and an answer that breaks the contract is rejected whole (LLM guardrails: structured-output validation). | A wrong number from a model looks exactly like a right one. |
 | Every service has a locked dev twin: empty keys, zero paid-call caps, its own database. | Tests and agents can never reach production or a paid API, even by mistake. |
 | The reviewer agent is read-only and cannot see the coder's chat. | It has to judge the diff and the test output, not the coder's account of them. Three wrong completion reports showed why. |
 | All state lives in the repository, none in a chat. | Chats stay short and cheap, a session can end at any moment, and any agent or engineer can pick the work up. |
@@ -134,7 +147,7 @@ Services talk only over HTTP and Redis pub/sub. Every service has a locked dev t
 [![tests](https://github.com/Zubair-Iqbal-1/tradingfirm-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/Zubair-Iqbal-1/tradingfirm-showcase/actions/workflows/tests.yml)
 
 - [`services/pocket`](services/pocket): one full service, the phone view. Its 377 unit tests and 60 front-end tests run offline in CI on every push, and a skipped test fails the run.
-- [`hooks/`](hooks): the guard-rail hooks that keep the coding agents away from secrets and production, with their own tests: 168 gate cases and 16 secret-blocking cases.
+- [`hooks/`](hooks): the guard-rail hooks (Claude Code hooks) that keep the coding agents away from secrets and production, with their own tests: 168 gate cases and 16 secret-blocking cases.
 - [`examples/pocket-trading/`](examples/pocket-trading/): the same feature's paper trail. The spec went FIX 84, FIX 90, then PASS 93, and one chunk was rejected with two blockers before it passed.
 
 The hook tests need only Python:
