@@ -26,15 +26,14 @@ Services talk only over HTTP and Redis pub/sub and never write into each other's
 
 ## Process
 
-Every feature goes through the same seven steps, written down in a [rule book](../process/agent-system.md) the agents load at the start of each session.
+Every feature goes through the same six steps, written down in a [rule book](../process/agent-system.md) the agents load at the start of each session.
 
 1. **Brief.** A review chat interviews me and writes the requirement: what is in, what is out, the budget for paid calls.
-2. **Spec.** The coding agent writes a spec before touching code. Each failure branch is listed with the name of the test that proves it.
-3. **Independent review.** A separate [reviewer agent](../process/reviewer-agent.md), with read-only tools and no view of the coder's chat, passes or sends back every spec and every chunk.
-4. **Approval.** Nothing is built until I approve the spec.
-5. **Chunks.** The coder builds in small chunks: code with tests, one commit, a short log with test counts before and after, then the reviewer again.
-6. **Audit.** A third pass checks the finished feature against the brief, line by line.
-7. **Human gates.** A hook turns every production step into a prompt that only I can approve. The agents cannot push, deploy, run a migration or print a secret.
+2. **Spec.** The coding agent writes a spec before touching code. Each failure branch is listed with the name of the test that proves it. The independent reviewer agent must pass the spec before it reaches me.
+3. **My approval.** Nothing is built until I approve the spec.
+4. **Coder agent.** The coder builds in small chunks: code with tests, one commit, a short log with test counts before and after.
+5. **Reviewer agent.** A separate [reviewer agent](../process/reviewer-agent.md), with read-only tools and no view of the coder's chat, passes or sends back every spec and every chunk. When the feature is finished, an audit pass checks it against the brief, line by line.
+6. **Human gate.** A hook turns every production step into a prompt that only I can approve. The agents cannot push, deploy, run a migration or print a secret.
 
 The agents never trust each other's reports. The reviewer recomputes every number and reads the diff itself.
 

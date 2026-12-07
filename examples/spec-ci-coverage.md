@@ -76,4 +76,4 @@ Not applicable: no tables, keys or caches.
 
 1. `fix: freeze the dossier endpoint clock in the app_state fixture` (`610cd67`)
 2. `feat: CI workflow and pytest-cov`: the workflow, `.coveragerc` ×2, both `requirements-dev.txt`, `.gitignore` (`.coverage`), CLAUDE.md lists + reference line + `--cov`, `docs/overview.md`, `docs/progress.md`, this spec.
-3. `docs:` commit recording run [#1](https://github.com/Zubair-Iqbal-1/TradingFirm/actions/runs/35200317643) (green): data-engine 452 passed / 0 skipped / 83 % / 20 s, risk-shield 857 passed / 0 skipped / 97 % / 19 s, plus the annotation step and `actions/checkout@v5`.
+3. `docs:` commit recording run #1 (green): data-engine 452 passed / 0 skipped / 83 % / 20 s, risk-shield 857 passed / 0 skipped / 97 % / 19 s, plus the annotation step and `actions/checkout@v5`.
